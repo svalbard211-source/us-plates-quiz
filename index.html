@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>US License Plates Quiz</title>
+<meta name="description" content="Free quiz: guess the US state from its license plate. Images from Wikimedia Commons.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1 data-t="title">US License Plates Quiz</h1>
+  <nav>
+    <button class="tab" data-mode="map" data-t="modeMap">Map</button>
+    <button class="tab" data-mode="choice" data-t="modeChoice">4 choices</button>
+    <button class="tab" data-mode="study" data-t="modeStudy">Study</button>
+    <button class="tab" data-mode="credits" data-t="modeCredits">Credits</button>
+    <button id="lang" title="Français / English" aria-label="Français / English">FR</button>
+  </nav>
+</header>
+
+<main>
+  <section id="quiz" hidden>
+    <div class="bar">
+      <span id="progress"></span>
+      <span id="score"></span>
+      <label class="opt"><input type="checkbox" id="optBlur"> <span data-t="blur">Blur text</span></label>
+      <label class="opt"><span data-t="length">Round</span>
+        <select id="optLen"><option value="10">10</option><option value="20" selected>20</option><option value="all" data-t="allStates">all</option></select>
+      </label>
+      <button id="restart" data-t="restart">New round</button>
+    </div>
+    <div class="stage">
+      <figure class="plate"><img id="plateImg" alt=""><figcaption id="feedback" aria-live="polite"></figcaption></figure>
+      <div id="map" class="map"></div>
+      <div id="choices" class="choices"></div>
+    </div>
+    <div class="bar"><button id="next" data-t="next" hidden>Next</button><span class="hint" data-t="keys">Keys: 1-4 to answer, Enter for next</span></div>
+  </section>
+
+  <section id="end" hidden>
+    <h2 data-t="roundOver">Round over</h2>
+    <p id="endScore"></p>
+    <div id="missed" class="grid"></div>
+    <button id="again" data-t="again">Play again</button>
+    <button id="againMissed" data-t="againMissed">Replay my mistakes</button>
+  </section>
+
+  <section id="study" hidden>
+    <input id="search" type="search" data-tp="search" placeholder="Filter…" aria-label="Filter">
+    <div id="studyGrid" class="grid"></div>
+  </section>
+
+  <section id="credits" hidden>
+    <h2 data-t="modeCredits">Credits</h2>
+    <p data-t="creditsIntro">All plate photos come from Wikimedia Commons and keep their own licenses. Click an image name to see its page, author and license. Images were resized and converted to JPEG. The map is CC0 (public domain).</p>
+    <div class="tablewrap"><table><thead><tr><th data-t="state">State</th><th data-t="image">Image</th><th data-t="author">Author</th><th data-t="license">License</th></tr></thead><tbody id="creditRows"></tbody></table></div>
+    <p id="mapCredit"></p>
+  </section>
+</main>
+
+<footer><span data-t="footer">Not affiliated with any state. Plate designs change over time: this shows recent designs, not every variant.</span> · <a href="https://github.com/svalbard211-source/us-plates-quiz" id="repoLink">GitHub</a></footer>
+
+<script src="data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
